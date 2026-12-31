@@ -1,0 +1,22 @@
+VCD info: dumpfile tb/waveform_maf_history.vcd opened for output.
+====================================================================
+Student : Ilma Maula | NIM : 101032400169 | Class : TK-48-05
+Module  : src/maf_history.v (Verilog-2001) | TB : tb/tb_maf_history.v
+====================================================================
+  T01 Synchronous reset & initial values        : checks=   5 | errors=0 | PASS
+  T02 Walkthrough sequence (Reset,4,8,12,16,20) : checks=  23 | errors=0 | PASS
+  T03 Single sample insertion & propagation     : checks=   7 | errors=0 | PASS
+  T04 Multiple consecutive insertions           : checks=   9 | errors=0 | PASS
+  T05 Shift enable (do_add) toggle patterns     : checks=   9 | errors=0 | PASS
+  T06 Register holding when do_add=0            : checks=   6 | errors=0 | PASS
+  T07 Oldest-sample extraction before shift     : checks=   9 | errors=0 | PASS
+  T08 Min/Max (0/255) & alternating patterns    : checks=  21 | errors=0 | PASS
+  T09 Reset during active processing            : checks=  11 | errors=0 | PASS
+  T10 13 group scenarios + 1000 random cycles   : checks=3429 | errors=0 | PASS
+--------------------------------------------------------------------
+Golden group scenarios : 13
+Operations covered     : shifts=1154 | holds=2320 | resets=55
+Total cycles / duration: 3529 cycles / 141181 ns
+checks=3529; errors=0; RESULT: PASS
+====================================================================
+tb/tb_maf_history.v:466: $finish called at 141181000 (1ps)

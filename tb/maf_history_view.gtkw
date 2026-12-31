@@ -1,0 +1,38 @@
+[*]
+[*] GTKWave Savefile for maf_history.v (Ilma Maula — 101032400169 — TK-48-05)
+[*] Displays opening walkthrough: Reset -> 4 -> 8 -> 12 -> 16 -> 20
+[*]
+[dumpfile] "tb/waveform_maf_history_Ilma_Maula_101032400169.vcd"
+[timestart] 0
+[size] 1440 820
+[pos] -1 -1
+*-18.000000 400000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] tb_maf_history.
+[sst_width] 240
+[signals_width] 300
+[sst_expanded] 1
+[sst_vpaned_height] 260
+@200
+-Ilma Maula | NIM: 101032400169 | TK-48-05
+@28
+tb_maf_history.dut.clk
+tb_maf_history.dut.rst_n
+@200
+-Shift Control & Input Sample (Verilog-2001)
+@28
+tb_maf_history.dut.do_add
+@24
+tb_maf_history.dut.new_sample[7:0]
+@200
+-Four-Stage 8-bit Shift Register (hist[0..3])
+@24
+tb_maf_history.hist_stage0[7:0]
+tb_maf_history.hist_stage1[7:0]
+tb_maf_history.hist_stage2[7:0]
+tb_maf_history.hist_stage3[7:0]
+@200
+-Oldest Sample Output
+@24
+tb_maf_history.dut.oldest_sample[7:0]
+[pattern_trace] 1
+[pattern_trace] 0

@@ -1,0 +1,83 @@
+
+===========================================================================
+report_checks -unconstrained
+===========================================================================
+======================= min_ff_n40C_1v95 Corner ===================================
+
+Startpoint: _220_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: oldest_sample[4] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout         Cap        Slew       Delay        Time   Description
+---------------------------------------------------------------------------------------------
+                                  0.000000    0.000000   clock clk (rise edge)
+                                  0.000000    0.000000   clock source latency
+     1    0.016206    0.047306    0.032462    0.032462 ^ clk (in)
+                                                         clk (net)
+                      0.047316    0.000000    0.032462 ^ clkbuf_0_clk/A (sky130_fd_sc_hd__clkbuf_16)
+     8    0.078194    0.072611    0.128777    0.161239 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+                                                         clknet_0_clk (net)
+                      0.072623    0.000956    0.162194 ^ clkbuf_3_0__f_clk/A (sky130_fd_sc_hd__clkbuf_16)
+     4    0.013536    0.027361    0.096240    0.258434 ^ clkbuf_3_0__f_clk/X (sky130_fd_sc_hd__clkbuf_16)
+                                                         clknet_3_0__leaf_clk (net)
+                      0.027361    0.000114    0.258548 ^ _220_/CLK (sky130_fd_sc_hd__dfxtp_1)
+     2    0.006922    0.056257    0.213429    0.471977 ^ _220_/Q (sky130_fd_sc_hd__dfxtp_1)
+                                                         net13 (net)
+                      0.056257    0.000054    0.472032 ^ output13/A (sky130_fd_sc_hd__buf_2)
+     1    0.034526    0.129011    0.152724    0.624756 ^ output13/X (sky130_fd_sc_hd__buf_2)
+                                                         oldest_sample[4] (net)
+                      0.129049    0.000434    0.625190 ^ oldest_sample[4] (out)
+                                              0.625190   data arrival time
+
+                                 40.000000   40.000000   clock clk (rise edge)
+                                  0.000000   40.000000   clock network delay (propagated)
+                                 -0.250000   39.750000   clock uncertainty
+                                  0.000000   39.750000   clock reconvergence pessimism
+                                 -8.000000   31.750000   output external delay
+                                             31.750000   data required time
+---------------------------------------------------------------------------------------------
+                                             31.750000   data required time
+                                             -0.625190   data arrival time
+---------------------------------------------------------------------------------------------
+                                             31.124811   slack (MET)
+
+
+
+
+===========================================================================
+report_checks --slack_max -0.01
+============================================================================
+======================= min_ff_n40C_1v95 Corner ===================================
+
+No paths found.
+
+
+===========================================================================
+ report_check_types -max_slew -max_cap -max_fanout -violators
+============================================================================
+======================= min_ff_n40C_1v95 Corner ===================================
+
+max fanout
+
+Pin                                   Limit Fanout  Slack
+---------------------------------------------------------
+clkbuf_0_clk/X                            6      8     -2 (VIOLATED)
+
+
+
+===========================================================================
+report_parasitic_annotation -report_unannotated
+============================================================================
+Found 0 unannotated drivers.
+Found 0 partially unannotated drivers.
+
+===========================================================================
+max slew violation count 0
+max fanout violation count 1
+max cap violation count 0
+============================================================================
+
+===========================================================================
+check_setup -verbose -unconstrained_endpoints -multiple_clock -no_clock -no_input_delay -loops -generated_clocks
+===========================================================================

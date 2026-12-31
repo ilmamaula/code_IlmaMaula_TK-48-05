@@ -1,0 +1,12 @@
+Power Analyzer Status : Successful - Thu Dec 31 18:56:02 2026
+Quartus Prime Version : 24.1std.0 Build 1077 03/04/2025 SC Lite Edition
+Revision Name : maf_history_fpga
+Top-level Entity Name : fpga_top
+Family : Cyclone V
+Device : 5CGXFC7D6F27C6
+Power Models : Final
+Total Thermal Power Dissipation : 355.86 mW
+Core Dynamic Thermal Power Dissipation : 0.19 mW
+Core Static Thermal Power Dissipation : 349.17 mW
+I/O Thermal Power Dissipation : 6.51 mW
+Power Estimation Confidence : Low: user provided insufficient toggle rate data

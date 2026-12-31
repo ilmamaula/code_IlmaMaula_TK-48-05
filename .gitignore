@@ -1,0 +1,8 @@
+fpga/db/
+fpga/incremental_db/
+fpga/output_files/
+fpga/simulation/
+results/fpga/*
+!results/fpga/wrapper_simulation.log
+__pycache__/
+*.out

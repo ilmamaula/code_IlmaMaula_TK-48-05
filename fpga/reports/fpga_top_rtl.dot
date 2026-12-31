@@ -1,0 +1,30 @@
+digraph "fpga_top" {
+label="fpga_top";
+rankdir="LR";
+remincross=true;
+n1 [ shape=octagon, label="CLOCK_25", color="black", fontcolor="black"];
+n2 [ shape=octagon, label="KEY0_RST_N", color="black", fontcolor="black"];
+n3 [ shape=octagon, label="do_add", color="black", fontcolor="black"];
+n4 [ shape=octagon, label="new_sample", color="black", fontcolor="black"];
+n5 [ shape=octagon, label="oldest_sample", color="black", fontcolor="black"];
+n6 [ shape=diamond, label="rst_sync", color="black", fontcolor="black"];
+n7 [ shape=diamond, label="sys_rst_n", color="black", fontcolor="black"];
+c12 [ shape=record, label="{{<p8> ARST|<p9> CLK|<p10> D}|$29\n$adff|{<p11> Q}}",  ];
+x0 [ shape=record, style=rounded, label="<s1> 0:0 - 1:1 |1 -&gt; 0:0 ", color="black", fontcolor="black" ];
+x0:e -> c12:p10:w [arrowhead=odiamond, arrowtail=odiamond, dir=both, color="black", fontcolor="black", style="setlinewidth(3)", label=""];
+c15 [ shape=record, label="{{<p13> clk|<p3> do_add|<p4> new_sample|<p14> rst_n}|u_core\nmaf_history|{<p5> oldest_sample}}",  ];
+x1 [ shape=record, style=rounded, label="<s0> 1:1 - 0:0 ", color="black", fontcolor="black" ];
+x1:e -> c15:p14:w [arrowhead=odiamond, arrowtail=odiamond, dir=both, color="black", fontcolor="black", label=""];
+x2 [ shape=record, style=rounded, label="<s0> 1:1 - 0:0 ", color="black", fontcolor="black" ];
+n1:e -> c12:p9:w [color="black", fontcolor="black", label=""];
+n1:e -> c15:p13:w [color="black", fontcolor="black", label=""];
+n2:e -> c12:p8:w [color="black", fontcolor="black", label=""];
+n3:e -> c15:p3:w [color="black", fontcolor="black", label=""];
+n4:e -> c15:p4:w [color="black", fontcolor="black", style="setlinewidth(3)", label=""];
+c15:p5:e -> n5:w [color="black", fontcolor="black", style="setlinewidth(3)", label=""];
+c12:p11:e -> n6:w [color="black", fontcolor="black", style="setlinewidth(3)", label=""];
+n6:e -> x0:s1:w [color="black", fontcolor="black", label=""];
+n6:e -> x1:s0:w [color="black", fontcolor="black", label=""];
+n6:e -> x2:s0:w [color="black", fontcolor="black", label=""];
+x2:e -> n7:w [color="black", fontcolor="black", label=""];
+}

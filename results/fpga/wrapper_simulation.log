@@ -1,0 +1,4 @@
+PASS: reset release, walkthrough [4,8,12,16,20], and hold verified
+PASS: short asynchronous reset captured, core clears synchronously
+PASS: fpga_top (Ilma Maula 101032400169), 17 checks at 25 MHz (Verilog-2001)
+tb/tb_fpga_top.v:91: $finish called at 621000 (1ps)

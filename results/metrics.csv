@@ -1,0 +1,46 @@
+Stage,Metric,Value,Unit_or_Notes,Source
+RTL,Module Name & Standard,maf_history (Verilog-2001),IEEE 1364-2001 synthesizable RTL,src/maf_history.v
+RTL,Logical I/O Port Width,19,"bits (11 in, 8 out)",src/maf_history.v
+RTL,Internal Storage,4 x 8-bit,hist[0..3] = 32 sequential flip-flops,src/maf_history.v
+RTL,Verilator Lint Errors / Warnings,0 / 0,Verilator 5.020 --lint-only -Wall --language 1364-2001,results/simulation/lint.log
+Simulation,Simulator,Icarus Verilog 12.0 (-g2001),25 MHz / 40 ns clock (verified vs group config),results/simulation/simulation.log
+Simulation,Test Categories Passed,10 / 10,T01..T10 basic & edge cases all PASS,results/simulation/testbench_results_table.csv
+Simulation,Total Checks / Errors,3529 / 0,"13 golden scenarios + unit + 1000 random cycles (1154 shifts, 2320 holds, 55 resets)",results/simulation/simulation.log
+Simulation,Simulation Duration,141181,ns (3529 cycles),results/simulation/simulation.log
+Simulation,Generic Synthesis Cells (Yosys 0.33),32,32 $_SDFFE_PN0P_; 0 memories; 0 problems,results/simulation/synthesis.log
+FPGA,Wrapper RTL Simulation,17 / 17,Icarus Verilog (-g2001) at 25 MHz incl. 2-FF reset & sub-cycle reset pulse,results/fpga/wrapper_simulation.log
+FPGA,Toolchain & Target Device,Quartus Prime 24.1std / Cyclone V 5CGXFC7D6F27C6,Top: fpga_top (unmodified maf_history.v:u_core); 0 errors,fpga/reports/maf_history_fpga.flow.rpt
+FPGA,SDC Clock Target,25.00,MHz (period 40.000 ns; verified vs group config),fpga/maf_history.sdc
+FPGA,Quartus Logic Utilization (ALMs),"8 / 56,480 (< 1 %)",12 ALMs used in placement across 3 LABs (4 recoverable),fpga/reports/maf_history_fpga.fit.rpt
+FPGA,Quartus Combinational ALUTs,3 logic + 12 route-through,1 ALUT in maf_history:u_core + 2 in fpga_top (<=3-input),fpga/reports/maf_history_fpga.fit.rpt
+FPGA,Quartus Total Registers,34,26 Dedicated Logic Registers (24 core + 2 rst_sync) + 8 I/O Registers (hist[3]),fpga/reports/maf_history_fpga.fit.rpt
+FPGA,Quartus I/O Pins,19 / 378 (5 %),0 virtual pins; 2 clock pins,fpga/reports/maf_history_fpga.fit.summary
+FPGA,Block Memory / DSP / PLL / DLL,0 / 0 / 0 / 0,Zero hard IP macros required,fpga/reports/maf_history_fpga.fit.summary
+FPGA,Quartus TimeQuest Fmax (Slow 1100mV 85C),103.64,MHz (Restricted Fmax 103.64 MHz; T_min = 9.65 ns),fpga/reports/maf_history_fpga.sta.rpt
+FPGA,Quartus TimeQuest Fmax (Slow 1100mV 0C),105.01,MHz (Restricted Fmax 105.01 MHz),fpga/reports/maf_history_fpga.sta.rpt
+FPGA,Quartus Setup Slack (Slow 85C / Slow 0C / Fast 85C / Fast 0C),+30.351 / +30.477 / +33.270 / +33.621,ns (TNS = 0.000 ns across all 4 models),fpga/reports/maf_history_fpga.sta.summary
+FPGA,Quartus Hold Slack (Slow 85C / Slow 0C / Fast 85C / Fast 0C),+0.321 / +0.267 / +0.172 / +0.132,ns (TNS = 0.000 ns across all 4 models),fpga/reports/maf_history_fpga.sta.summary
+FPGA,Quartus Power Analyzer Thermal Power,355.86,"mW total (Core Dynamic 0.19 mW, Core Static 349.17 mW, I/O 6.51 mW)",fpga/reports/maf_history_fpga.pow.summary
+FPGA,Yosys 0.72 Cyclone V Cross-Check,34 MISTRAL_FF / 1 ALUT2 / 1 NOT,"Standalone maf_history.v: 32 MISTRAL_FF, 1 ALUT2, 1 NOT",fpga/reports/yosys072_cyclonev_alm_synth.log
+ASIC,Flow & PDK,LibreLane 3.1.1 / sky130A,sky130_fd_sc_hd; Run RUN_2026-12-31_11-53-40 (78 steps run + 3 optional steps skipped; src/maf_history.v),librelane/runs/RUN_2026-12-31_11-53-40/flow.log
+ASIC,Target Clock Period,40.0,"ns (25.0 MHz, verified vs group config)",librelane/config.json
+ASIC,Pre-PNR Standard Cells (Yosys),140,cells (32 dfxtp_1 + 108 comb/buf),results/asic/yosys_stat.rpt
+ASIC,Pre-PNR Standard-Cell Area (Yosys),1467.658,um^2 (sequential 640.614 um^2 / 43.65%),results/asic/yosys_stat.rpt
+ASIC,Post-PNR Standard Cells (Non-Filler),289,cells (total 1009 incl. 720 filler/decap),results/asic/metrics_summary.json
+ASIC,Post-PNR Standard-Cell Area,1971.89,um^2,results/asic/metrics_summary.json
+ASIC,Die Dimensions / Area,110.0 x 110.0 / 12100.0,um / um^2,results/asic/metrics_summary.json
+ASIC,Core Dimensions / Area,98.90 x 87.04 / 8608.26,um / um^2,results/asic/metrics_summary.json
+ASIC,Placement Utilization,22.91,% (PDN & floorplan constrained),results/asic/metrics_summary.json
+ASIC,Setup Worst Slack (Worst / Nominal),+29.8908 / +30.8076,ns (max_ss_100C_1v60 / nom_tt_025C_1v80),results/asic/metrics_summary.json
+ASIC,Hold Worst Slack (Worst / Nominal),+0.1054 / +0.3247,ns (min_ff_n40C_1v95 / nom_tt_025C_1v80),results/asic/metrics_summary.json
+ASIC,Setup & Hold WNS / TNS (9 Corners),0 / 0,ns (0 timing violations across all 9 corners),results/asic/sta_summary.rpt
+ASIC,Max Slew / Cap / Fanout (9 Corners),0 / 0 / 1,0 slew & 0 cap violations; 1 CTS clkbuf_16 fanout note,results/asic/sta_summary.rpt
+ASIC,OpenSTA Fmax (Worst / Nominal / Best),247.36 / 470.30 / 679.79,MHz (T_min = 4.04 ns < 10 ns & 20 ns),results/asic/sta_frequencies.rpt
+ASIC,"Power Total (nom_tt_025C_1v80, 25 MHz)",92.63,"uW (internal 75.17 uW, switching 17.46 uW, leakage 2.80 nW)",results/asic/sta_nom_tt_power.rpt
+ASIC,Power Breakdown (nom_tt_025C_1v80),57.1% Clk / 36.3% Seq / 6.7% Comb,Clock tree and 32 flip-flops dominate (93.4%),results/asic/sta_nom_tt_power.rpt
+ASIC,Power Total (Worst-Corner Aggregate),107.82,uW,results/asic/metrics_summary.json
+ASIC,Routed Wirelength / Max Net,2720 / 142.04,um (908 single-cut vias),results/asic/metrics_summary.json
+ASIC,Magic DRC / KLayout DRC / Routing DRC,0 / 0 / 0,violations,results/asic/metrics_summary.json
+ASIC,Netgen LVS / KLayout XOR / Antenna,0 / 0 / 0,0 errors / 0 diffs / 0 violations,results/asic/metrics_summary.json
+ASIC,Worst IR Drop (VPWR / VGND),0.0173 / 0.0185,mV,results/asic/metrics_summary.json
+ASIC,Post-Route Gate-Level Simulation,3529 / 0 errors,SKY130 netlist matches Verilog-2001 TB vectors,results/asic/postroute_simulation.log

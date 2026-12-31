@@ -1,0 +1,7 @@
+Step,Input,Exp_hist0,Exp_hist1,Exp_hist2,Exp_hist3,Exp_oldest,Act_hist0,Act_hist1,Act_hist2,Act_hist3,Act_oldest,Status
+0,Reset,0,0,0,0,0,0,0,0,0,0,PASS
+1,4,4,0,0,0,0,4,0,0,0,0,PASS
+2,8,8,4,0,0,0,8,4,0,0,0,PASS
+3,12,12,8,4,0,0,12,8,4,0,0,PASS
+4,16,16,12,8,4,4,16,12,8,4,4,PASS
+5,20,20,16,12,8,8,20,16,12,8,8,PASS
